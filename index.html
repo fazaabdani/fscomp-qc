@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FS Comp QC Tools</title>
+  <meta name="description" content="Form QC dan tools pengecekan laptop FS Comp / FS.ID" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">FS</div>
+      <div>
+        <h1>QC Laptop FS Comp</h1>
+        <p>Form QC + tools teknisi — qc.fscomp.id</p>
+      </div>
+    </div>
+    <nav>
+      <button class="navbtn active" data-page="dashboard">Dashboard</button>
+      <button class="navbtn" data-page="form">Form QC</button>
+      <button class="navbtn" data-page="tools">Tools QC</button>
+      <button class="navbtn" data-page="data">Data QC</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="dashboard" class="page active">
+      <div class="hero">
+        <div>
+          <p class="badge">Internal FS Comp / FS.ID</p>
+          <h2>Pusat pengecekan laptop sebelum dijual</h2>
+          <p class="muted">Gunakan untuk input hasil QC, cek keyboard, layar, speaker, mic, webcam, baterai, SSD, jaringan, dan checklist instalasi.</p>
+          <div class="actions">
+            <button class="primary" data-go="form">Mulai QC Laptop</button>
+            <button class="secondary" data-go="tools">Buka Tools</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div><b id="statTotal">0</b><span>Total QC</span></div>
+          <div><b id="statReady">0</b><span>Siap jual</span></div>
+          <div><b id="statService">0</b><span>Perlu servis</span></div>
+        </div>
+      </div>
+
+      <div class="grid cards">
+        <button class="card" data-go="form">
+          <h3>📋 Form QC Laptop</h3>
+          <p>Input identitas unit, checklist kondisi, grade, status, catatan, dan link foto.</p>
+        </button>
+        <button class="card" data-go="tools">
+          <h3>🧰 Tools QC</h3>
+          <p>Keyboard tester, LCD tester, speaker, mic, webcam, touchpad, baterai, SSD, dan network.</p>
+        </button>
+        <button class="card" data-go="data">
+          <h3>📊 Data Hasil QC</h3>
+          <p>Lihat arsip hasil QC, export CSV/JSON, dan copy ringkasan untuk admin.</p>
+        </button>
+      </div>
+
+      <div class="panel">
+        <h3>Alur kerja singkat</h3>
+        <ol class="steps">
+          <li>Teknisi buka <b>qc.fscomp.id</b>.</li>
+          <li>Gunakan tools untuk cek komponen.</li>
+          <li>Isi form QC sampai status akhir.</li>
+          <li>Copy ringkasan untuk admin/marketplace atau export data.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="form" class="page">
+      <div class="section-head">
+        <div>
+          <h2>Form QC Laptop</h2>
+          <p class="muted">Data tersimpan lokal di browser. Versi berikutnya bisa disambungkan ke Google Sheets/n8n.</p>
+        </div>
+        <button class="secondary" id="resetForm">Reset Form</button>
+      </div>
+
+      <form id="qcForm" class="form panel">
+        <h3>Identitas Unit</h3>
+        <div class="formgrid">
+          <label>Kode Unit <input name="kodeUnit" required placeholder="Contoh: THP-X280-01"></label>
+          <label>Merek <input name="merek" required placeholder="Lenovo / HP / Dell"></label>
+          <label>Tipe <input name="tipe" required placeholder="ThinkPad X280"></label>
+          <label>Processor <input name="processor" placeholder="Core i5 Gen 8"></label>
+          <label>RAM <input name="ram" placeholder="8GB"></label>
+          <label>Storage <input name="storage" placeholder="SSD 256GB"></label>
+          <label>Layar <input name="layar" placeholder="12.5 inch FHD"></label>
+          <label>Lokasi
+            <select name="lokasi">
+              <option>Wiradesa</option>
+              <option>Kajen</option>
+              <option>Rumah / Gudang</option>
+            </select>
+          </label>
+          <label>Petugas QC <input name="petugas" placeholder="Nama teknisi / anak magang"></label>
+          <label>Harga Jual Rencana <input name="harga" placeholder="Rp4.000.000"></label>
+        </div>
+
+        <h3>Checklist Kondisi</h3>
+        <div id="checklist" class="checkgrid"></div>
+
+        <h3>Tambahan</h3>
+        <div class="formgrid">
+          <label>SSD Health <input name="ssdHealth" placeholder="Good 98% / Caution / Bad"></label>
+          <label>Battery Test <input name="battery" placeholder="Contoh: turun 10% dalam 30 menit"></label>
+          <label>Link Foto Unit <input name="foto" placeholder="Link Google Drive / katalog"></label>
+          <label>Link Screenshot Spek <input name="spekFoto" placeholder="Link screenshot CPU-Z / spek"></label>
+          <label>Grade
+            <select name="grade">
+              <option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option>
+            </select>
+          </label>
+          <label>Status Akhir
+            <select name="status">
+              <option>Siap jual</option>
+              <option>Perlu servis</option>
+              <option>Pending sparepart</option>
+              <option>Reject</option>
+            </select>
+          </label>
+        </div>
+        <label>Catatan Minus / Catatan Teknisi
+          <textarea name="catatan" rows="4" placeholder="Tulis minus detail, contoh: body lecet pemakaian, baterai normal 2 jam, LCD white spot kecil..."></textarea>
+        </label>
+
+        <div class="actions">
+          <button class="primary" type="submit">Simpan Hasil QC</button>
+          <button class="secondary" type="button" id="copyDraft">Copy Draft Ringkasan</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="tools" class="page">
+      <div class="section-head">
+        <div>
+          <h2>Tools QC</h2>
+          <p class="muted">Tool berbasis browser. Untuk SSD health, suhu, fan speed, tetap gunakan aplikasi Windows lalu upload/input hasilnya.</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <button class="tool-card" data-tool="keyboard"><b>⌨️ Keyboard Tester</b><span>Cek tombol keyboard.</span></button>
+        <button class="tool-card" data-tool="screen"><b>🖥️ LCD / Dead Pixel</b><span>Cek layar warna penuh.</span></button>
+        <button class="tool-card" data-tool="speaker"><b>🔊 Speaker Tester</b><span>Cek kiri, kanan, stereo.</span></button>
+        <button class="tool-card" data-tool="mic"><b>🎙️ Microphone Tester</b><span>Rekam dan playback suara.</span></button>
+        <button class="tool-card" data-tool="webcam"><b>📷 Webcam Tester</b><span>Cek kamera lewat browser.</span></button>
+        <button class="tool-card" data-tool="mouse"><b>🖱️ Touchpad / Mouse</b><span>Cek klik, scroll, pointer.</span></button>
+        <button class="tool-card" data-tool="battery"><b>🔋 Battery Estimator</b><span>Hitung penurunan baterai.</span></button>
+        <button class="tool-card" data-tool="ssd"><b>💽 SSD Health Helper</b><span>Input hasil CrystalDiskInfo.</span></button>
+        <button class="tool-card" data-tool="network"><b>🌐 Network Tester</b><span>Cek status koneksi.</span></button>
+        <button class="tool-card" data-tool="install"><b>✅ Install Checklist</b><span>Pastikan laptop siap jual.</span></button>
+      </div>
+
+      <div id="toolPanel" class="panel tool-panel">
+        <h3>Pilih tool QC</h3>
+        <p class="muted">Klik salah satu tool di atas.</p>
+      </div>
+    </section>
+
+    <section id="data" class="page">
+      <div class="section-head">
+        <div>
+          <h2>Data Hasil QC</h2>
+          <p class="muted">Arsip tersimpan lokal. Gunakan export untuk backup atau pindah ke Google Sheets.</p>
+        </div>
+        <div class="actions">
+          <button class="secondary" id="exportCsv">Export CSV</button>
+          <button class="secondary" id="exportJson">Export JSON</button>
+          <button class="danger" id="clearData">Hapus Semua</button>
+        </div>
+      </div>
+      <div id="qcList" class="data-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>FS Comp QC Tools</span>
+    <span>Gunakan HTTPS agar webcam/mic berjalan normal.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
